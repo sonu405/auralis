@@ -1,0 +1,45 @@
+[project]
+name = "auralis"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "sonu405", email = "godson0343@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "soundfile>=0.14.0",
+    "torch>=2.15.0",
+    "torchaudio>=2.11.1",
+    "torchcodec>=1.0.0",
+    "torchprofile>=0.1.0",
+]
+
+[project.scripts]
+auralis = "auralis:main"
+auralis-gen-manifest = "auralis.preprocessing.gen_manifest:main"
+auralis-prepare = "auralis.preprocessing.main:main"
+auralis-analyze-windows = "auralis.preprocessing.analyze_windows:main"
+auralis-train = "auralis.training.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+torchcodec = { index = "pytorch-cpu" }
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]

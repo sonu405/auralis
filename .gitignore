@@ -12,3 +12,4 @@ data/
 listen/
 windows.csv
 manifest.csv
+logs/

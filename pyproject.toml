@@ -8,21 +8,28 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "lightning>=2.6.6",
     "matplotlib>=3.11.2",
     "pandas>=3.1.2",
+    "scikit-learn>=1.9.1",
     "soundfile>=0.14.0",
     "torch>=2.15.0",
     "torchaudio>=2.11.1",
     "torchcodec>=1.0.0",
+    "torchmetrics>=1.9.0",
     "torchprofile>=0.1.0",
 ]
 
 [project.scripts]
 auralis = "auralis:main"
 auralis-gen-manifest = "auralis.preprocessing.gen_manifest:main"
+auralis-baselines-data= "auralis.preprocessing.baselines_data:main"
+auralis-baselines= "auralis.preprocessing.baselines:main"
 auralis-prepare = "auralis.preprocessing.main:main"
 auralis-analyze-windows = "auralis.preprocessing.analyze_windows:main"
+auralis-mlp= "auralis.preprocessing.mlp:main"
 auralis-train = "auralis.training.main:main"
+auralis-cnn = "auralis.training.cnn:main"
 
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14.0"]
